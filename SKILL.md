@@ -71,7 +71,8 @@ never fabricates the rest.
 **4. Explicit request** — if the user's ask names a phase, route straight to that file:
 titles/broken links/crawl issues → audit; Search Console/rankings/snapshots → measure; today's
 fixes → act; ChatGPT/AI citations → ai_visibility; run it automatically → schedule; DataForSEO,
-LLM API keys, or Telegram → power-ups. Two hard gates before you route:
+LLM API keys, or Telegram → power-ups; robots.txt, sitemap, structured data, Open Graph, llms.txt,
+or AI-crawler access → baseline. Two hard gates before you route:
 
 - `phases.setup` must be `"done"`. If it is not, run `references/setup.md` first.
 - `openseo.status` must be `"running"` for audit, measure, and act. If it is not, return to
@@ -91,12 +92,14 @@ SEO-GOD — <site_url>
   ai_visibility  <status>       do AI engines cite you, and what to fix so they do
   schedule       <status>       run the whole loop daily without you
   act            on demand      today's loop: regressions, quick wins, at most one new page
+  baseline       on demand      the answer surface: robots + sitemap, AI-crawler access, schema
   power-ups      optional       DataForSEO, LLM keys, Telegram digest
 ```
 
 Recommend the first phase still `"pending"` in that order, then ask which to run. When nothing is
-`"pending"` any more, the default recommendation is the daily loop — `act`. `act` and `power-ups`
-are not phases and have no entry in `phases`; they are always available once setup is `"done"`.
+`"pending"` any more, the default recommendation is the daily loop — `act`. `act`, `power-ups` and
+`baseline` are not phases and have no entry in `phases`; they are always available once setup is
+`"done"`.
 
 ## Routing table
 
@@ -108,6 +111,7 @@ are not phases and have no entry in `phases`; they are always available once set
 | act (daily loop) | `references/act.md` | `build_cmd` (attended only) — otherwise nothing; writes snapshots and readouts in the project |
 | ai_visibility | `references/ai-visibility.md` | `ai_prompts_locked`, `phases.ai_visibility` |
 | schedule | `references/schedule.md` | `schedule.mode`, `schedule.time_local`, `phases.schedule`, `schedule.marker` (the cloud path points it at a committed file — `references/schedule.md` §4.4 owns that) |
+| baseline (answer surface) | `references/baseline.md` | nothing — findings land on the punch list and in the readout, no phase state |
 | power-ups | `references/power-ups.md` | `power_ups.*` |
 
 Read the file, follow it to the end, then come back here to write state. If a phase file tells you

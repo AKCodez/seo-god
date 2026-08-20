@@ -55,14 +55,21 @@ else {
   for (const f of onDisk) if (!named.includes(f)) fail.push(`references/${f} never routed from SKILL.md`);
 }
 
-// 3. Shell scripts parse
+// 3. Shell scripts parse — a missing interpreter is a skipped check, never a fake parse failure.
+const parseCheck = (cmd, args, rel) => {
+  try { execFileSync(cmd, args, { cwd: root }); }
+  catch (e) {
+    // ENOENT = the interpreter is not installed here (pwsh on most macOS/Linux boxes, bash on
+    // stock Windows). That says nothing about the script itself: warn, skip, stay green.
+    if (e && e.code === "ENOENT") console.error(`skill-lint: ${cmd} not installed — parse check skipped for ${rel}`);
+    else fail.push(`${rel}: does not parse`);
+  }
+};
 for (const f of existsSync(join(root, "scripts")) ? readdirSync(join(root, "scripts")) : []) {
-  try {
-    // execFileSync, not execSync: no shell means POSIX sh cannot expand $errs/$null out of the payload.
-    if (f.endsWith(".sh")) execFileSync("bash", ["-n", `scripts/${f}`], { cwd: root });
-    if (f.endsWith(".ps1")) execFileSync("pwsh", ["-NoProfile", "-Command",
-      `$errs=$null; [void][System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path 'scripts/${f}').Path,[ref]$null,[ref]$errs); if($errs.Count){exit 1}`], { cwd: root });
-  } catch { fail.push(`scripts/${f}: does not parse`); }
+  // execFileSync, not execSync: no shell means POSIX sh cannot expand $errs/$null out of the payload.
+  if (f.endsWith(".sh")) parseCheck("bash", ["-n", `scripts/${f}`], `scripts/${f}`);
+  if (f.endsWith(".ps1")) parseCheck("pwsh", ["-NoProfile", "-Command",
+    `$errs=$null; [void][System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path 'scripts/${f}').Path,[ref]$null,[ref]$errs); if($errs.Count){exit 1}`], `scripts/${f}`);
 }
 
 if (fail.length) { console.error(fail.join("\n")); process.exit(1); }
