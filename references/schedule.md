@@ -427,8 +427,9 @@ Warnings, all required: **schedule it hours away from the daily run** — two Cl
 in one repository will fight over the same files and the same build gate; **it writes no
 marker**, so a monthly run that stops happening is invisible to the 48h check; and **a headless
 session may not have `WebSearch` granted** — the grant above requests it, but if the harness
-denies it, every prompt fails and the phase honestly records `measured: false` with a zero score
-for that month (`references/ai-visibility.md` section 3 owns that branch). Tell the user that
+denies it, every prompt fails and the phase honestly records `measured: false` for that month —
+no score at all, never a zero standing in for one (`references/ai-visibility.md` section 3 owns
+that branch). Tell the user that
 before they schedule it, not after the first empty month. Neither installer creates this entry;
 the user adds it themselves.
 

@@ -41,8 +41,10 @@ Five phases, one per invocation. They are numbered in the order the skill's own 
 the order it resumes in. Phase results land in `seo-god.json` in your project, so the next run knows
 where you stopped.
 
-The unnumbered row is the daily loop. `act` is not a phase and carries no phase state. It leaves
-dated snapshots and readouts in your repo instead, and it is available any time once setup is done.
+The unnumbered rows are on demand and carry no phase state. `act` is the daily loop — it leaves
+dated snapshots and readouts in your repo, available any time once setup is done. `baseline` is the
+answer-surface check-up: run it after your first audit, and again whenever robots.txt, the sitemap,
+a template `<head>` or the CDN in front of the site changes.
 
 | | Phase | What happens |
 | --- | --- | --- |
@@ -52,6 +54,7 @@ dated snapshots and readouts in your repo instead, and it is available any time 
 | 4 | [**ai_visibility**](references/ai-visibility.md) | Locks ten prompts for your niche on the first run and never edits them again, then measures how often your domain shows up for them. Read the note below before you quote that number anywhere. |
 | 5 | [**schedule**](references/schedule.md) | Installs the loop as a real OS job (Task Scheduler, launchd or cron) or as a cloud routine. The skill asks which. Both come with a 48-hour self-check that surfaces a run that went missing. |
 | — | [**act**](references/act.md) | *The daily loop, on demand.* Fix what regressed. Improve two or three pages that already almost rank. Add at most one new page, and only if the data asked for it. Leave a dated readout behind. |
+| — | [**baseline**](references/baseline.md) | *The answer surface, on demand.* What the crawl alone cannot see: robots.txt and which AI crawlers may fetch you (several CDNs now block them by default), the sitemap, canonical and Open Graph tags, JSON-LD identity, dated and attributed pages. Repo fixes ride the same build gate; owner actions land on the punch list. |
 
 <p align="center">
   <img src="./assets/readme/ai-visibility-story.svg" width="100%"
